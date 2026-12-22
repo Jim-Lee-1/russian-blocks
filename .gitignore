@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-single/
+.eval-tmp/
+.reports/
+.seastar/
+.seastar-hub*/
+*.local
+.DS_Store
+.vscode/
+.idea/
+npm-debug.log*
+pnpm-debug.log*

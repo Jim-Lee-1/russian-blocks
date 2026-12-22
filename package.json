@@ -1,0 +1,27 @@
+{
+  "name": "russian-blocks",
+  "private": true,
+  "type": "module",
+  "seastar": {
+    "template": "liko",
+    "templateVersion": 2,
+    "pluginVersion": "1.0.53"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build --logLevel error",
+    "build:playtest": "vite build --mode playtest --minify false --logLevel error"
+  },
+  "dependencies": {
+    "@seastar/liko": "5.0.22",
+    "@seastar/seastar-runtime": "0.8.1"
+  },
+  "devDependencies": {
+    "@seastar/game-asset-manifest": "^0.2.31",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0"
+  }
+}
