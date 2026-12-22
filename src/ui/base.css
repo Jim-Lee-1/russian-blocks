@@ -1,0 +1,57 @@
+/* 纯机制基础样式：仅保留盒模型重置、指针穿透隔离与弹窗层级兜底，不预置色板、字号、控件外观或入场动效。
+ * 各作品按题材自由定义 :root 变量、界面外观与 .ui-enter/.ui-leave 动效。 */
+
+:root {
+  /* L2 界面色板：深瞿街机底 + 霓虹强调色 */
+  --bg-0: #05070f;
+  --panel-bg: rgba(11, 16, 30, 0.74);
+  --panel-edge: rgba(64, 224, 255, 0.26);
+  --text-main: #e6f2ff;
+  --text-dim: #7f93b8;
+  --neon-cyan: #2de2ff;
+  --neon-magenta: #ff3ea5;
+  --neon-lime: #38e07b;
+  --signal-danger: #ff3860;
+  --font-ui: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-num: "SF Mono", "JetBrains Mono", "Menlo", ui-monospace, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ui-interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ui-hidden {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* 弹窗面板须置于 .ui-mask 之上，防止遮罩拦截点击 */
+.ui-modal-surface {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
