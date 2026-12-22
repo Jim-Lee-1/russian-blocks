@@ -1,0 +1,368 @@
+<style>
+  .tetris-hud {
+    font-family: var(--font-ui);
+    color: var(--text-main);
+    letter-spacing: 0.02em;
+  }
+
+  .tetris-hud .side {
+    position: absolute;
+    top: 60px;
+    width: 420px;
+    transition: opacity 0.35s ease;
+  }
+  .tetris-hud .side.left { left: 170px; }
+  .tetris-hud .side.right { left: 1180px; width: 560px; }
+  .tetris-hud .side.faded { opacity: 0.18; }
+
+  .tetris-hud .card {
+    position: relative;
+    padding: 20px 24px;
+    border-radius: 20px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-edge);
+    box-shadow: 0 0 0 1px rgba(5, 7, 15, 0.6) inset, 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .tetris-hud .card + .card,
+  .tetris-hud .card + .card-row { margin-top: 24px; }
+
+  .tetris-hud .card-title {
+    margin: 0 0 14px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--text-dim);
+  }
+
+  .tetris-hud .hold-card { height: 250px; }
+  .tetris-hud .next-card { height: 250px; }
+  .tetris-hud .score-card { height: 170px; }
+  .tetris-hud .stat-card { height: 150px; }
+
+  .tetris-hud .mini {
+    display: grid;
+    grid-template-columns: repeat(4, 40px);
+    grid-template-rows: repeat(4, 40px);
+    justify-content: center;
+  }
+  .tetris-hud .mini.mini-lg { grid-template-columns: repeat(4, 52px); grid-template-rows: repeat(4, 52px); }
+  .tetris-hud .mini-cell {
+    margin: 3px;
+    border-radius: 6px;
+    background: rgba(45, 226, 255, 0.05);
+    transition: background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .tetris-hud .mini-cell.on {
+    background: var(--c);
+    box-shadow: 0 0 12px var(--c), 0 0 2px rgba(255, 255, 255, 0.7) inset;
+  }
+  .tetris-hud .mini.weak .mini-cell.on { opacity: 0.42; box-shadow: none; }
+
+  .tetris-hud .score-value {
+    margin: 0;
+    font-family: var(--font-num);
+    font-size: 76px;
+    line-height: 1;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 22px rgba(45, 226, 255, 0.55);
+  }
+
+  .tetris-hud .card-row { display: flex; }
+  .tetris-hud .card-row .card { flex: 1 1 0; }
+  .tetris-hud .card-row .card + .card { margin-left: 24px; margin-top: 0; }
+  .tetris-hud .stat-value {
+    margin: 0;
+    font-family: var(--font-num);
+    font-size: 52px;
+    line-height: 1;
+    color: var(--neon-lime);
+  }
+
+  .tetris-hud .mute-row {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    border-radius: 16px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-edge);
+  }
+  .tetris-hud .mute-row span { font-size: 20px; color: var(--text-dim); }
+  .tetris-hud .mute-btn {
+    width: 132px;
+    height: 56px;
+    font-family: inherit;
+    font-size: 20px;
+    color: var(--text-main);
+    border-radius: 14px;
+    border: 1px solid var(--panel-edge);
+    background: rgba(45, 226, 255, 0.08);
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .tetris-hud .mute-btn:active { background: rgba(45, 226, 255, 0.24); }
+  .tetris-hud .mute-btn.is-muted { color: var(--text-dim); background: rgba(255, 255, 255, 0.04); }
+
+  .tetris-hud .keys-card { height: 306px; }
+  .tetris-hud .keys {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .tetris-hud .keys li {
+    width: 50%;
+    margin-bottom: 16px;
+    font-size: 21px;
+    color: var(--text-main);
+  }
+  .tetris-hud .keys li b {
+    display: inline-block;
+    min-width: 106px;
+    margin-right: 12px;
+    padding: 4px 10px;
+    font-family: var(--font-num);
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--neon-cyan);
+    border-radius: 8px;
+    background: rgba(45, 226, 255, 0.08);
+    border: 1px solid rgba(45, 226, 255, 0.22);
+  }
+
+  .tetris-hud .pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 24px;
+  }
+  .tetris-hud .pad-btn {
+    height: 108px;
+    margin: 0 6px 12px;
+    font-family: inherit;
+    font-size: 26px;
+    color: var(--text-main);
+    border-radius: 18px;
+    border: 1px solid var(--panel-edge);
+    background: rgba(12, 18, 34, 0.72);
+    transition: background 0.14s ease, transform 0.14s ease;
+  }
+  .tetris-hud .pad-btn:active {
+    background: rgba(45, 226, 255, 0.22);
+    transform: translateY(2px);
+  }
+  .tetris-hud .pad-btn.wide { grid-column: span 3; }
+
+  .tetris-hud .key-hint {
+    position: absolute;
+    left: 660px;
+    top: 1028px;
+    width: 480px;
+    margin: 0;
+    text-align: center;
+    font-size: 20px;
+    color: var(--text-dim);
+    animation: hint-fade 9s ease-in forwards;
+  }
+
+  .tetris-hud .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .tetris-hud .glass {
+    position: relative;
+    padding: 46px 54px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(8, 12, 24, 0.78);
+    border: 1px solid rgba(45, 226, 255, 0.26);
+    box-shadow: 0 0 60px rgba(45, 226, 255, 0.14), 0 30px 80px rgba(0, 0, 0, 0.55);
+    animation: glass-in 0.28s ease-out;
+  }
+  .tetris-hud .title-card { width: 680px; margin-left: -20px; }
+  .tetris-hud .panel-card { width: 560px; }
+
+  .tetris-hud .game-title {
+    margin: 0;
+    font-size: 84px;
+    line-height: 1.1;
+    letter-spacing: 0.16em;
+    color: #ffffff;
+    text-shadow: 0 0 26px rgba(45, 226, 255, 0.8), 0 0 60px rgba(255, 62, 165, 0.35);
+  }
+  .tetris-hud .game-sub {
+    margin: 18px 0 34px;
+    font-size: 24px;
+    letter-spacing: 0.3em;
+    color: var(--neon-cyan);
+  }
+  .tetris-hud .panel-title {
+    margin: 0 0 22px;
+    font-size: 46px;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+  }
+
+  .tetris-hud .btn {
+    min-width: 300px;
+    height: 88px;
+    font-family: inherit;
+    font-size: 30px;
+    letter-spacing: 0.18em;
+    color: #041018;
+    border: 0;
+    border-radius: 44px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 26px rgba(45, 226, 255, 0.6);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .tetris-hud .btn:active {
+    transform: translateY(2px) scale(0.99);
+    box-shadow: 0 0 18px rgba(45, 226, 255, 0.45);
+  }
+  .tetris-hud .btn.ghost {
+    margin-top: 18px;
+    color: var(--text-main);
+    background: rgba(45, 226, 255, 0.1);
+    border: 1px solid var(--panel-edge);
+    box-shadow: none;
+  }
+
+  .tetris-hud .tiny {
+    margin: 22px 0 0;
+    font-size: 19px;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+  }
+
+  .tetris-hud .result-row { display: flex; justify-content: center; }
+  .tetris-hud .result-cell { width: 150px; }
+  .tetris-hud .result-cell + .result-cell { margin-left: 12px; }
+  .tetris-hud .result-label {
+    margin: 0 0 8px;
+    font-size: 18px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+  }
+  .tetris-hud .result-value {
+    margin: 0;
+    font-family: var(--font-num);
+    font-size: 44px;
+    color: var(--neon-cyan);
+  }
+  .tetris-hud .result-row + .btn { margin-top: 34px; }
+
+  @keyframes hint-fade {
+    0%, 55% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes glass-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+
+<div class="tetris-hud ui-root" data-hud="tetris">
+  <div class="play-hud">
+    <div class="side left">
+      <section class="card hold-card">
+        <h2 class="card-title">暂存 C</h2>
+        <div class="mini weak" data-mini="hold"></div>
+      </section>
+      <section class="card score-card">
+        <h2 class="card-title">分数</h2>
+        <p class="score-value" data-bind="score">0</p>
+      </section>
+      <div class="card-row">
+        <section class="card stat-card">
+          <h2 class="card-title">等级</h2>
+          <p class="stat-value" data-bind="level">1</p>
+        </section>
+        <section class="card stat-card">
+          <h2 class="card-title">消行</h2>
+          <p class="stat-value" data-bind="lines">0</p>
+        </section>
+      </div>
+      <div class="mute-row">
+        <span>音效</span>
+        <button class="mute-btn ui-interactive" data-action="mute">开启</button>
+      </div>
+    </div>
+
+    <div class="side right">
+      <section class="card next-card">
+        <h2 class="card-title">下一个</h2>
+        <div class="mini mini-lg" data-mini="next"></div>
+      </section>
+      <section class="card keys-card">
+        <h2 class="card-title">操作</h2>
+        <ul class="keys">
+          <li><b>← →</b>移动</li>
+          <li><b>↓</b>软降</li>
+          <li><b>↑ / X</b>顺时针</li>
+          <li><b>Z / Ctrl</b>逆时针</li>
+          <li><b>空格</b>硬降</li>
+          <li><b>C / Shift</b>暂存</li>
+          <li><b>P / Esc</b>暂停</li>
+          <li><b>M</b>静音</li>
+        </ul>
+      </section>
+      <div class="pad">
+        <button class="pad-btn ui-interactive" data-action="hold">暂存</button>
+        <button class="pad-btn ui-interactive" data-action="rotate-ccw">↺</button>
+        <button class="pad-btn ui-interactive" data-action="rotate-cw">↻</button>
+        <button class="pad-btn ui-interactive" data-action="left">←</button>
+        <button class="pad-btn ui-interactive" data-action="soft">↓</button>
+        <button class="pad-btn ui-interactive" data-action="right">→</button>
+        <button class="pad-btn wide ui-interactive" data-action="hard">硬降</button>
+      </div>
+    </div>
+
+    <p class="key-hint">← → 移动 · ↑ 旋转 · 空格 硬降 · C 暂存</p>
+  </div>
+
+  <div class="overlay title-overlay">
+    <div class="glass title-card">
+      <h1 class="game-title">俄罗斯方块</h1>
+      <p class="game-sub">七种方块 · 消行加速 · 挑战堆积极限</p>
+      <button class="btn ui-interactive" data-action="start">开始游戏</button>
+      <p class="tiny">按 Enter 或空格快速开始</p>
+    </div>
+  </div>
+
+  <div class="overlay pause-overlay ui-hidden">
+    <div class="glass panel-card">
+      <h2 class="panel-title">暂停</h2>
+      <button class="btn ui-interactive" data-action="resume">继续</button>
+      <button class="btn ghost ui-interactive" data-action="restart">重新开始</button>
+      <p class="tiny">按 P 或 Esc 返回牌桌</p>
+    </div>
+  </div>
+
+  <div class="overlay over-overlay ui-hidden">
+    <div class="glass panel-card">
+      <h2 class="panel-title">堆积到顶</h2>
+      <div class="result-row">
+        <div class="result-cell">
+          <p class="result-label">分数</p>
+          <p class="result-value" data-bind="final-score">0</p>
+        </div>
+        <div class="result-cell">
+          <p class="result-label">等级</p>
+          <p class="result-value" data-bind="final-level">1</p>
+        </div>
+        <div class="result-cell">
+          <p class="result-label">消行</p>
+          <p class="result-value" data-bind="final-lines">0</p>
+        </div>
+      </div>
+      <button class="btn ui-interactive" data-action="restart">重新开始</button>
+      <p class="tiny">按 Enter 或 R 直接重开</p>
+    </div>
+  </div>
+</div>
