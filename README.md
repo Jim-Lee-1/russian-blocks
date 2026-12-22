@@ -37,15 +37,17 @@
 ## 本地运行
 
 ```bash
-pnpm install   # 或 npm install
-dev:
+# 安装依赖（或 npm install）
+pnpm install
+
+# 开发调试
 pnpm dev
 
-# 生产构建（输出到 dist/）
+# 生产构建，输出到 dist/
 pnpm build
 ```
 
-> 依赖包发布在私有 npm registry（`@seastar` scope）。若安装时提示 404，需要在 `.npmrc` 中配置可访问该 scope 的 registry 或镜像。
+> 依赖包里在私有 npm registry（`@seastar` scope）。若安装时提示 404，需要在 `.npmrc` 中配置可访问该 scope 的 registry 或镜像。
 
 ## 目录结构
 
@@ -58,16 +60,17 @@ pnpm build
 │   ├── scripts/
 │   │   └── TetrisDirector.ts   # 核心玩法：棋盘、方块、消行、计分、状态机
 │   ├── data/
-│   │   ├── pieces.ts       # 七种方块形状与 7-bag
+│   │   ├── pieces.ts       # 七种方块形状与 SRS 踢墙表、7-bag
 │   │   ├── balance.ts      # 重力、计分、等级数值
 │   │   └── style.ts        # 七色霓虹配色与绘制参数
 │   ├── lib/                # 通用能力：震屏、tween 池、合成音效、VFX、视觉实体
 │   ├── ui/                 # HUD（Hud.html / HudUi.ts / base.css）
 │   ├── channels/           # 通道约定与默认实现
 │   └── scenes/game.json    # 场景描述
-├── assets/                 # 音效清单（程序化合成参数）
+├── assets/                 # 背景图与音效清单（远程资源描述）
 ├── docs/
-│   └── game-spec.md        # 玩法、数值与验收标准规格书
+│   ├── game-spec.md        # 玩法、数值与验收标准规格书
+│   └── assets-summary.md   # 素材清单与状态
 └── vite.config.ts
 ```
 
