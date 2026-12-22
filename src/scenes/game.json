@@ -1,0 +1,77 @@
+{
+  "id": "game-scene",
+  "type": "Scene",
+  "desc": "俄罗斯方块单场景：固定街机底图 + 居中棋盘井（10×20）与两侧 HUD，方块全部由代码绘制",
+  "props": {
+    "label": "game",
+    "width": 1920,
+    "height": 1088
+  },
+  "scripts": [
+    {
+      "id": "tetris-director",
+      "script": "scripts/TetrisDirector.ts"
+    }
+  ],
+  "templates": [],
+  "children": [
+    {
+      "id": "ambient",
+      "type": "Graphics",
+      "ref": "ambientLayer"
+    },
+    {
+      "id": "backdrop",
+      "type": "Sprite",
+      "ref": "backdrop",
+      "props": {
+        "url": "assets://arcade-backdrop",
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1088
+      }
+    },
+    {
+      "id": "board-root",
+      "type": "Container",
+      "ref": "boardRoot",
+      "props": {
+        "x": 660,
+        "y": 60
+      },
+      "children": [
+        {
+          "id": "well",
+          "type": "Graphics",
+          "ref": "wellLayer"
+        },
+        {
+          "id": "locked",
+          "type": "Graphics",
+          "ref": "lockedLayer"
+        },
+        {
+          "id": "ghost",
+          "type": "Graphics",
+          "ref": "ghostLayer"
+        },
+        {
+          "id": "active",
+          "type": "Graphics",
+          "ref": "activeLayer"
+        },
+        {
+          "id": "fx",
+          "type": "Graphics",
+          "ref": "fxLayer"
+        },
+        {
+          "id": "popups",
+          "type": "Container",
+          "ref": "popupLayer"
+        }
+      ]
+    }
+  ]
+}
