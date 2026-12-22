@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-d9305024-1000-4b32-a346-e62a8f32320c.mp3",
+  "meta": {
+    "duration": 0.528
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "8024f533-800b-5816-a0e5-088de76e9cfb",
+    "outputId": "方块锁定"
+  },
+  "version": 1,
+  "description": "柔和的吸附咔嗒声，短促黏合感，音量中等，快速衰减，不要人声，不要音乐",
+  "displayName": "方块锁定"
+}

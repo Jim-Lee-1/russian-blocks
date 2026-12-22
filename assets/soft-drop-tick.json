@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-edd68883-6def-46f3-a204-41c72da37c9d.mp3",
+  "meta": {
+    "duration": 0.409
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "14ff279f-d7eb-5e30-acae-86d8383be215",
+    "outputId": "软降轻点"
+  },
+  "version": 1,
+  "description": "非常轻的低频短促点击声，闷而短，像手指轻叩，快速衰减，不要人声，不要音乐",
+  "displayName": "软降轻点"
+}

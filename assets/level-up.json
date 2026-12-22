@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-033b3f0d-1c09-41ed-af2e-1d9d621c0825.mp3",
+  "meta": {
+    "duration": 1.107
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "8dde3f6c-767c-562a-ae79-df70b2dbd8f7",
+    "outputId": "升级提示"
+  },
+  "version": 1,
+  "description": "明亮上扬的三音芯片音阶提示，短促欢快，音量中等，不要人声，不要音乐",
+  "displayName": "升级提示"
+}

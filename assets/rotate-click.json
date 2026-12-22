@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-2f831cbd-08b3-4ed3-b6ff-9eb5e9a7d6f2.mp3",
+  "meta": {
+    "duration": 0.364
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "4015a30b-8a68-576f-a4e4-01d4c16c8545",
+    "outputId": "旋转咔嗒"
+  },
+  "version": 1,
+  "description": "清脆高频的机械咔嗒点击声，像塑料齿轮卡入，短促干净，不要人声，不要音乐",
+  "displayName": "旋转咔嗒"
+}

@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-af0f6893-a560-46b4-8358-716ec6b14da0.mp3",
+  "meta": {
+    "duration": 0.259
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "f85ab19a-2f6e-5469-aabd-cbf9d505bc69",
+    "outputId": "移动点按"
+  },
+  "version": 1,
+  "description": "短促的方波点按提示音，音高偏低，音量轻，快速衰减，干净无尾音，不要人声，不要音乐",
+  "displayName": "移动点按"
+}

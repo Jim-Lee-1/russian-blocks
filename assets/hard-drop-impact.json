@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-7e5fa262-9be1-4d52-958f-9ea74252a1f9.mp3",
+  "meta": {
+    "duration": 0.788
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "1c8ac530-c077-53ee-a9b9-bed8a4ed7b0a",
+    "outputId": "硬降冲击"
+  },
+  "version": 1,
+  "description": "低频冲击落地声，带有短促沙沙噪声尾音，像重物砸在木板上，力度适中不刺耳，不要人声，不要音乐",
+  "displayName": "硬降冲击"
+}

@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-486fb1cd-4471-4fa2-9cd2-777f2e6125e1.mp3",
+  "meta": {
+    "duration": 0.608
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "9f832554-3303-563b-aa53-720383477eda",
+    "outputId": "暂存交换"
+  },
+  "version": 1,
+  "description": "两个音交替的短促电子双音提示，一高一低，干净利落，不要人声，不要音乐",
+  "displayName": "暂存交换"
+}

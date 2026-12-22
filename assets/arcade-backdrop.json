@@ -1,0 +1,16 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/assets/db7457195bae519107e13709781382b84eae0d10e9ec7daebfd566a5a5104c75.webp",
+  "meta": {
+    "width": 1920,
+    "height": 1088,
+    "tileable": "none"
+  },
+  "type": "image",
+  "source": {
+    "taskId": "2806a9cf-b598-5056-a494-965c02873936",
+    "outputId": "arcade-backdrop"
+  },
+  "version": 1,
+  "description": "极暗的深瞿色街机厅墙面，均匀低对比细网格暗纹与轻微竖向扇描线，上下左右边缘溢出极弱的青色与洋红色辉光，四角自然暗角收暗，中央大片平净低噪；不出现任何棋盘、方块、游戏界面、文字、边框或人物",
+  "displayName": "arcade-backdrop"
+}

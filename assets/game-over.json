@@ -1,0 +1,14 @@
+{
+  "url": "https://lf-game.doubaocdn.com/obj/seastar-doubao-public-assets/persistent/hub-67f95c86e539265e08027ca8b502f0fe/sfx/sfx-c51f489c-de68-4209-a9e5-e7bfecd13e57.mp3",
+  "meta": {
+    "duration": 2
+  },
+  "type": "sfx",
+  "source": {
+    "taskId": "e8e946ca-078f-58ec-ada8-95a744e14912",
+    "outputId": "游戏结束"
+  },
+  "version": 1,
+  "description": "下行的芯片风格电子音效，由高到低四个音，带轻微失真，收尾拖长略暗，表现失败落幕，不要人声，不要音乐",
+  "displayName": "游戏结束"
+}
